@@ -4,354 +4,557 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Vivaan Batra | Official Website</title>
-
-<meta name="description" content="The official website of Vivaan Batra. Discover his interests, music and creative journey.">
+<meta name="description" content="Official website of Vivaan Batra. Explore music, drumming, DJing, theatre, acting, basketball and creative projects.">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root{
+  --bg:#090909;
+  --panel:#151515;
+  --text:#f4f4f4;
+  --muted:#a5a5a5;
+  --line:#303030;
+  --accent:#c9c9c9;
 }
-
-html {
-  scroll-behavior: smooth;
+body.light{
+  --bg:#f4f4f1;
+  --panel:#fff;
+  --text:#111;
+  --muted:#626262;
+  --line:#d6d6d0;
+  --accent:#333;
 }
-
-body {
-  background: #090909;
-  color: #f5f5f5;
-  font-family: Arial, sans-serif;
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  transition:background .3s,color .3s;
 }
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 25px 7%;
-  border-bottom: 1px solid #292929;
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+img{max-width:100%}
+section{padding:85px 8%;scroll-margin-top:70px}
+h1,h2,h3,p{margin-top:0}
+h2{font-size:clamp(30px,5vw,48px);letter-spacing:-1.5px}
+p{line-height:1.8;color:var(--muted)}
+.small-title{
+  color:var(--muted);text-transform:uppercase;
+  letter-spacing:4px;font-size:11px;margin-bottom:15px
 }
-
-.logo {
-  font-size: 17px;
-  letter-spacing: 4px;
-  font-weight: bold;
+nav{
+  position:sticky;top:0;z-index:20;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:17px 7%;background:var(--bg);
+  border-bottom:1px solid var(--line)
 }
-
-nav a {
-  color: #aaa;
-  text-decoration: none;
-  margin-left: 20px;
-  font-size: 12px;
-  letter-spacing: 1px;
+.logo{font-weight:900;letter-spacing:3px;font-size:17px}
+.navlinks{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.navlinks a{font-size:12px;color:var(--muted)}
+.navlinks a:hover{color:var(--text)}
+.nav-button{
+  border:1px solid var(--line);background:var(--panel);
+  color:var(--text);padding:9px 12px;border-radius:30px
 }
-
-nav a:hover {
-  color: white;
-}
-
-.hero {
-  min-height: 85vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 70px 10%;
+.hero{
+  min-height:88vh;display:flex;flex-direction:column;
+  justify-content:center;padding:90px 10%;
   background:
-    radial-gradient(ellipse at 80% 50%, #292929 0%, #090909 60%);
+  radial-gradient(ellipse at 75% 40%,#292929 0%,transparent 48%);
 }
-
-.tag {
-  color: #aaa;
-  letter-spacing: 5px;
-  font-size: 11px;
-  text-transform: uppercase;
+.hero h1{
+  font-size:clamp(52px,12vw,125px);
+  line-height:.92;letter-spacing:-7px;margin:15px 0;
+  max-width:1000px
 }
-
-h1 {
-  font-size: clamp(65px, 12vw, 130px);
-  line-height: .95;
-  margin: 30px 0;
-  letter-spacing: -7px;
+.hero h1 span{color:#888}
+.hero p{max-width:550px;font-size:16px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{
+  display:inline-block;padding:13px 20px;border:1px solid var(--line);
+  border-radius:30px;font-size:13px
 }
-
-h1 span {
-  color: #888;
+.btn.primary{background:var(--text);color:var(--bg)}
+.section-head{max-width:650px;margin-bottom:35px}
+.grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px
 }
-
-.hero p {
-  color: #aaa;
-  max-width: 440px;
-  line-height: 1.8;
+.card{
+  background:var(--panel);border:1px solid var(--line);
+  border-radius:18px;padding:26px;min-height:160px;
+  transition:transform .25s,border-color .25s
 }
-
-.btn {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 15px 25px;
-  background: white;
-  color: black;
-  text-decoration: none;
-  font-size: 11px;
-  letter-spacing: 2px;
-  font-weight: bold;
-  width: fit-content;
+.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.card h3{font-size:21px;margin-bottom:10px}
+.card p{font-size:14px;margin-bottom:0}
+.number{font-size:12px;color:var(--muted);letter-spacing:2px}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1.2fr;gap:45px;
+  align-items:center
 }
-
-section {
-  padding: 100px 10%;
-  border-top: 1px solid #292929;
+.profile-photo{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  border-radius:18px;background:var(--panel);
+  border:1px solid var(--line)
 }
-
-.number {
-  color: #777;
-  font-size: 11px;
-  letter-spacing: 4px;
+.photo-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px
 }
-
-h2 {
-  font-family: Georgia, serif;
-  font-size: clamp(38px, 7vw, 65px);
-  font-weight: normal;
-  margin: 20px 0 30px;
+.photo-grid img{
+  width:100%;aspect-ratio:4/3;object-fit:cover;
+  border-radius:13px;background:var(--panel);
+  border:1px solid var(--line)
 }
-
-.description {
-  color: #999;
-  max-width: 650px;
-  line-height: 2;
-  font-size: 15px;
+.quote{
+  font-size:clamp(23px,4vw,38px);line-height:1.4;
+  border-left:2px solid var(--accent);padding-left:25px;
+  max-width:850px
 }
-
-.interests {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
-  margin-top: 40px;
+.timeline{border-left:1px solid var(--line);padding-left:25px}
+.timeline-item{padding:0 0 25px;position:relative}
+.timeline-item:before{
+  content:"";position:absolute;left:-31px;top:5px;
+  width:10px;height:10px;background:var(--accent);
+  border-radius:50%
 }
-
-.card {
-  background: #151515;
-  border: 1px solid #292929;
-  padding: 30px 20px;
-  min-height: 190px;
-  transition: .3s;
+input,textarea{
+  width:100%;padding:13px;margin:7px 0 15px;
+  border:1px solid var(--line);border-radius:10px;
+  background:var(--panel);color:var(--text)
 }
-
-.card:hover {
-  background: #222;
-  transform: translateY(-5px);
+textarea{min-height:120px;resize:vertical}
+footer{
+  padding:35px 8%;border-top:1px solid var(--line);
+  color:var(--muted);font-size:12px
 }
-
-.card small {
-  color: #777;
-  letter-spacing: 2px;
+footer .footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(22px);transition:.7s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+#intro{
+  position:fixed;inset:0;z-index:100;background:#080808;color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;transition:opacity .8s,visibility .8s
 }
-
-.card h3 {
-  font-family: Georgia, serif;
-  font-size: 27px;
-  font-weight: normal;
-  margin: 30px 0 10px;
+#intro.hide{opacity:0;visibility:hidden}
+#intro h1{font-size:clamp(38px,9vw,90px);letter-spacing:8px;text-align:center}
+#intro button{background:transparent;color:#fff;border:1px solid #666;
+  padding:12px 22px;border-radius:30px}
+#cursor{
+  position:fixed;width:13px;height:13px;border:1px solid var(--text);
+  border-radius:50%;pointer-events:none;z-index:90;
+  transform:translate(-50%,-50%);display:none
 }
-
-.card p {
-  color: #888;
-  font-size: 13px;
-  line-height: 1.7;
+#secret{
+  display:none;position:fixed;z-index:110;inset:0;
+  background:#080808;color:white;align-items:center;justify-content:center;
+  text-align:center;padding:30px
 }
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-  margin-top: 35px;
-}
-
-.photo {
-  background: #191919;
-  border: 1px solid #333;
-  min-height: 220px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #777;
-  letter-spacing: 2px;
-  font-size: 11px;
-}
-
-.contact {
-  background: #eee;
-  color: #111;
-  padding: 55px 10%;
-}
-
-.contact p {
-  color: #555;
-  line-height: 1.8;
-}
-
-.contact a {
-  color: #111;
-}
-
-footer {
-  padding: 30px 7%;
-  display: flex;
-  justify-content: space-between;
-  color: #777;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
-
-@media(max-width: 650px) {
-  header {
-    padding: 20px 5%;
-  }
-
-  nav a {
-    margin-left: 9px;
-    font-size: 10px;
-  }
-
-  .hero {
-    min-height: 75vh;
-    padding: 60px 7%;
-  }
-
-  h1 {
-    letter-spacing: -4px;
-  }
-
-  section {
-    padding: 75px 7%;
-  }
-
-  .interests {
-    grid-template-columns: 1fr;
-  }
-
-  .gallery {
-    grid-template-columns: 1fr;
-  }
-
-  footer {
-    flex-direction: column;
-    gap: 12px;
-  }
+#secret.show{display:flex}
+#secret button{background:transparent;color:white;border:1px solid #777;
+  padding:10px 18px;border-radius:25px}
+@media(hover:hover) and (pointer:fine){#cursor{display:block}}
+@media(max-width:750px){
+  .navlinks{gap:10px}
+  .navlinks a{font-size:10px}
+  nav{padding:14px 5%}
+  .about-grid,.grid{grid-template-columns:1fr}
+  .hero h1{letter-spacing:-3px}
+  section{padding:65px 7%}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">VB.</div>
+<!-- CINEMATIC INTRO -->
+<div id="intro">
+  <p class="small-title">WELCOME TO THE WORLD OF</p>
+  <h1>VIVAAN BATRA</h1>
+  <button onclick="closeIntro()">ENTER WEBSITE ↗</button>
+</div>
 
-  <nav>
+<div id="cursor"></div>
+
+<!-- SECRET EASTER EGG -->
+<div id="secret">
+  <div>
+    <p class="small-title">YOU FOUND IT</p>
+    <h1>THINK DIFFERENT.</h1>
+    <p>There is always more to discover.</p>
+    <button onclick="closeSecret()">BACK TO WEBSITE</button>
+  </div>
+</div>
+
+<nav>
+  <a href="#home" class="logo" title="Click the logo for a surprise" onclick="logoClick(event)">VB.</a>
+  <div class="navlinks">
     <a href="#about">ABOUT</a>
     <a href="#music">MUSIC</a>
+    <a href="#theatre">THEATRE</a>
+    <a href="#basketball">BASKETBALL</a>
     <a href="#gallery">GALLERY</a>
-  </nav>
+    <button class="nav-button" onclick="toggleTheme()">◐</button>
+  </div>
+</nav>
+
+<!-- HOMEPAGE -->
+<header class="hero" id="home">
+  <p class="small-title">THE OFFICIAL WEBSITE</p>
+  <h1>VIVAAN<br><span>BATRA.</span></h1>
+  <p>
+    Music. Performance. Sport. Creativity.
+    A place to explore my interests, projects and journey.
+  </p>
+  <div class="hero-actions">
+    <a class="btn primary" href="#about">EXPLORE MY WORLD ↗</a>
+    <a class="btn" href="#contact">GET IN TOUCH</a>
+  </div>
 </header>
 
-<main>
-
-<div class="hero">
-  <div class="tag">PERSONAL WEBSITE · OFFICIAL</div>
-
-  <h1>VIVAAN<br><span>BATRA.</span></h1>
-
-  <p>
-    Exploring music, creativity and the world
-    of entertainment. Welcome to my official
-    corner of the internet.
-  </p>
-
-  <a class="btn" href="#about">DISCOVER MORE ↗</a>
-</div>
-
-<section id="about">
-  <div class="number">01 / ABOUT</div>
-
-  <h2>A little about me.</h2>
-
-  <p class="description">
-    I'm Vivaan Batra, a student with a passion
-    for music, performance and creative ideas.
-
-    I'm constantly exploring new skills,
-    developing my interests and working
-    towards bigger ambitions.
-
-    This website is where my journey
-    will be documented.
-  </p>
-</section>
-
-<section id="music">
-  <div class="number">02 / MUSIC</div>
-
-  <h2>My creative world.</h2>
-
-  <div class="interests">
-
-    <div class="card">
-      <small>01 — RHYTHM</small>
-      <h3>Drumming</h3>
-      <p>Exploring rhythm, technique and musical expression.</p>
+<!-- ABOUT -->
+<section id="about" class="reveal">
+  <div class="section-head">
+    <p class="small-title">01 / THE PERSON</p>
+    <h2>A LITTLE ABOUT ME.</h2>
+  </div>
+  <div class="about-grid">
+    <img class="profile-photo" src="profile.jpg" alt="Portrait of Vivaan Batra">
+    <div>
+      <h3>More than one interest. One journey.</h3>
+      <p>
+        I'm Vivaan Batra. I'm interested in music, performance,
+        sport and creative projects. This website is where I bring
+        those interests together and document what I'm exploring.
+      </p>
+      <p>
+        From drumming and DJing to theatre, acting and basketball,
+        I'm always interested in learning something new and
+        developing my skills.
+      </p>
+      <p><strong>Current focus:</strong> Keep learning. Keep creating. Keep improving.</p>
     </div>
-
-    <div class="card">
-      <small>02 — SOUND</small>
-      <h3>DJing</h3>
-      <p>Discovering music, mixing and the art of performance.</p>
-    </div>
-
-    <div class="card">
-      <small>03 — IDEAS</small>
-      <h3>Creativity</h3>
-      <p>Exploring entertainment and creative projects.</p>
-    </div>
-
   </div>
 </section>
 
-<section id="gallery">
-  <div class="number">03 / GALLERY</div>
-
-  <h2>Through my lens.</h2>
-
-  <p class="description">
-    A collection of photographs and moments.
-    More pictures coming soon.
-  </p>
-
-  <div class="gallery">
-    <div class="photo">PHOTO 01</div>
-    <div class="photo">PHOTO 02</div>
-    <div class="photo">PHOTO 03</div>
-    <div class="photo">PHOTO 04</div>
+<!-- MY STORY -->
+<section id="story" class="reveal">
+  <div class="section-head">
+    <p class="small-title">02 / MY STORY</p>
+    <h2>THE JOURNEY.</h2>
+    <p>
+      This is a growing record of the interests, experiences and
+      projects that make up my journey.
+    </p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-item">
+      <h3>Music</h3>
+      <p>Exploring rhythm, drumming and the world of music.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>Performance</h3>
+      <p>Developing an interest in theatre, acting and expression.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>Sport</h3>
+      <p>Building my interest in basketball and the game.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>What's next?</h3>
+      <p>The journey is still being written.</p>
+    </div>
   </div>
 </section>
 
-<div class="contact">
-  <div class="number">04 / CONNECT</div>
-  <h2>Stay connected.</h2>
-  <p>
-    Follow my journey as I explore music
-    and creativity.
-  </p>
-</div>
+<!-- MUSIC -->
+<section id="music" class="reveal">
+  <div class="section-head">
+    <p class="small-title">03 / MUSIC</p>
+    <h2>THE SOUND.</h2>
+    <p>Rhythm, music, equipment and creative experiments.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <span class="number">01 / DRUMMING</span>
+      <h3>Behind the kit.</h3>
+      <p>My drumming journey, practice, performances and progress.</p>
+    </div>
+    <div class="card">
+      <span class="number">02 / EQUIPMENT</span>
+      <h3>The setup.</h3>
+      <p>A look at my drum kit, cymbals and musical equipment.</p>
+    </div>
+    <div class="card">
+      <span class="number">03 / DJING</span>
+      <h3>Behind the decks.</h3>
+      <p>Learning to mix music, explore transitions and develop my DJ skills.</p>
+    </div>
+    <div class="card">
+      <span class="number">04 / INFLUENCES</span>
+      <h3>On repeat.</h3>
+      <p>Artists and sounds that inspire my musical interests.</p>
+    </div>
+  </div>
+  <p style="margin-top:20px">Performance videos and mixes can be added here as they become available.</p>
+</section>
 
-</main>
+<!-- THEATRE -->
+<section id="theatre" class="reveal">
+  <div class="section-head">
+    <p class="small-title">04 / THEATRE & ACTING</p>
+    <h2>THE STAGE.</h2>
+    <p>Stories, characters, expression and performance.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <span class="number">01 / ACTING</span>
+      <h3>My acting interests.</h3>
+      <p>A space for the roles, characters and styles of acting I explore.</p>
+    </div>
+    <div class="card">
+      <span class="number">02 / THEATRE</span>
+      <h3>The stage experience.</h3>
+      <p>My theatre interests, plays and stage experiences.</p>
+    </div>
+    <div class="card">
+      <span class="number">03 / PROJECTS</span>
+      <h3>Future projects.</h3>
+      <p>A place to share upcoming plays, performances and creative work.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BASKETBALL -->
+<section id="basketball" class="reveal">
+  <div class="section-head">
+    <p class="small-title">05 / BASKETBALL</p>
+    <h2>THE GAME.</h2>
+    <p>My interest in basketball, the players and the sport itself.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <span class="number">01 / MY JOURNEY</span>
+      <h3>On the court.</h3>
+      <p>My basketball experiences, learning and progress.</p>
+    </div>
+    <div class="card">
+      <span class="number">02 / INSPIRATION</span>
+      <h3>Players I follow.</h3>
+      <p>A collection of my favourite basketball players and what I admire about their game.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOBBIES AND STYLE -->
+<section id="interests" class="reveal">
+  <div class="section-head">
+    <p class="small-title">06 / BEYOND THE MAIN STAGE</p>
+    <h2>OTHER INTERESTS.</h2>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>Personal style</h3>
+      <p>Fashion, visual inspiration and the styles I enjoy.</p>
+    </div>
+    <div class="card">
+      <h3>Things I enjoy</h3>
+      <p>A collection of hobbies, interests and things I'm exploring.</p>
+    </div>
+    <div class="card">
+      <h3>Favourite quotes</h3>
+      <p>Words and ideas worth keeping.</p>
+    </div>
+    <div class="card">
+      <h3>Books, films and music</h3>
+      <p>A collection of things I enjoy watching, reading and listening to.</p>
+    </div>
+  </div>
+  <div style="margin-top:35px">
+    <p class="quote">"Create your own path. Don't just follow someone else's."</p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+  <div class="section-head">
+    <p class="small-title">07 / WHAT I'M WORKING ON</p>
+    <h2>PROJECTS & UPDATES.</h2>
+    <p>A place for new ideas, announcements and upcoming events.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <span class="number">PROJECTS</span>
+      <h3>Currently creating.</h3>
+      <p>Projects and experiments will be featured here.</p>
+    </div>
+    <div class="card">
+      <span class="number">ANNOUNCEMENTS</span>
+      <h3>What's new?</h3>
+      <p>Updates and announcements will appear here.</p>
+    </div>
+    <div class="card">
+      <span class="number">UPCOMING</span>
+      <h3>Coming up.</h3>
+      <p>Future performances, events and plans.</p>
+    </div>
+    <div class="card">
+      <span class="number">COLLABORATIONS</span>
+      <h3>Let's create.</h3>
+      <p>A space for creative collaborations and opportunities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="reveal">
+  <div class="section-head">
+    <p class="small-title">08 / VISUAL ARCHIVE</p>
+    <h2>THE GALLERY.</h2>
+    <p>Photographs, videos and behind-the-scenes moments.</p>
+  </div>
+  <div class="photo-grid">
+    <img src="photo1.jpg" alt="Gallery photograph 1">
+    <img src="photo2.jpg" alt="Gallery photograph 2">
+    <img src="photo3.jpg" alt="Gallery photograph 3">
+    <img src="photo4.jpg" alt="Gallery photograph 4">
+  </div>
+  <p style="margin-top:15px">Replace these sample image files with your own photographs.</p>
+  <div class="card" style="margin-top:20px">
+    <h3>Videos & behind the scenes</h3>
+    <p>Add performance clips, practice videos and moments from projects here.</p>
+    <p>Video links can be added when your videos are uploaded.</p>
+  </div>
+</section>
+
+<!-- SOCIAL -->
+<section id="social" class="reveal">
+  <div class="section-head">
+    <p class="small-title">09 / FIND ME ONLINE</p>
+    <h2>FOLLOW THE JOURNEY.</h2>
+    <p>My social links and public creative work.</p>
+  </div>
+  <div class="grid">
+    <a class="card" href="#" target="_blank"><h3>Instagram ↗</h3><p>Add your Instagram profile link.</p></a>
+    <a class="card" href="#" target="_blank"><h3>YouTube ↗</h3><p>Add your YouTube channel link.</p></a>
+    <a class="card" href="#" target="_blank"><h3>Other social ↗</h3><p>Add another social profile.</p></a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal">
+  <div class="section-head">
+    <p class="small-title">10 / CONTACT</p>
+    <h2>LET'S CONNECT.</h2>
+    <p>For creative projects, collaborations and opportunities.</p>
+  </div>
+  <form onsubmit="sendMessage(event)">
+    <label for="sender">Your name</label>
+    <input id="sender" type="text" placeholder="Your name" required>
+    <label for="email">Your email</label>
+    <input id="email" type="email" placeholder="Your email" required>
+    <label for="message">Your message</label>
+    <textarea id="message" placeholder="Write your message..." required></textarea>
+    <button class="btn primary" type="submit">PREPARE EMAIL ↗</button>
+  </form>
+  <p style="font-size:12px">This opens an email draft. Add a safe, parent-approved public contact email in the code before publishing.</p>
+</section>
 
 <footer>
-  <span>© 2026 VIVAAN BATRA</span>
-  <span>PERSONAL PORTFOLIO</span>
+  <div class="footer-row">
+    <span>© 2026 VIVAAN BATRA</span>
+    <span>PERSONAL WEBSITE · ALL RIGHTS RESERVED</span>
+    <span id="visits">Visits on this device: 1</span>
+    <a href="#home">BACK TO TOP ↑</a>
+  </div>
 </footer>
+
+<!-- OPTIONAL BACKGROUND MUSIC -->
+<audio id="backgroundMusic" loop>
+  <source src="background.mp3" type="audio/mpeg">
+</audio>
+
+<button class="nav-button" style="position:fixed;bottom:18px;right:18px;z-index:30"
+onclick="toggleMusic()" aria-label="Toggle background music">♫</button>
+
+<script>
+function closeIntro(){
+  document.getElementById("intro").classList.add("hide");
+}
+window.addEventListener("load",()=>{
+  setTimeout(closeIntro,4500);
+});
+
+// LIGHT AND DARK MODE
+function toggleTheme(){
+  document.body.classList.toggle("light");
+}
+
+// SMOOTH SCROLL REVEALS
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting) entry.target.classList.add("visible");
+  });
+},{threshold:0.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// CUSTOM CURSOR
+const cursor=document.getElementById("cursor");
+document.addEventListener("mousemove",e=>{
+  cursor.style.left=e.clientX+"px";
+  cursor.style.top=e.clientY+"px";
+});
+
+// EASTER EGG: CLICK THE LOGO FIVE TIMES
+let logoClicks=0;
+function logoClick(event){
+  event.preventDefault();
+  logoClicks++;
+  if(logoClicks>=5){
+    document.getElementById("secret").classList.add("show");
+    logoClicks=0;
+  }
+}
+function closeSecret(){
+  document.getElementById("secret").classList.remove("show");
+}
+
+// BACKGROUND MUSIC
+function toggleMusic(){
+  const music=document.getElementById("backgroundMusic");
+  if(music.paused){
+    music.play().catch(()=>alert("Add your background.mp3 file first."));
+  }else{
+    music.pause();
+  }
+}
+
+// CONTACT EMAIL DRAFT
+function sendMessage(event){
+  event.preventDefault();
+  const name=document.getElementById("sender").value;
+  const email=document.getElementById("email").value;
+  const message=document.getElementById("message").value;
+
+  // Replace this with a safe, parent-approved public email address.
+  const destination="YOUR-EMAIL@example.com";
+  if(destination==="YOUR-EMAIL@example.com"){
+    alert("The website owner needs to add a public contact email first.");
+    return;
+  }
+
+  const subject=encodeURIComponent("Website enquiry from "+name);
+  const body=encodeURIComponent(message+"\n\nFrom: "+name+"\nEmail: "+email);
+  window.location.href="mailto:"+destination+"?subject="+subject+"&body="+body;
+}
+
+// LOCAL VISIT COUNTER: ONLY COUNTS VISITS ON THIS DEVICE
+try{
+  let count=Number(localStorage.getItem("vivaanVisits")||0)+1;
+  localStorage.setItem("vivaanVisits",count);
+  document.getElementById("visits").textContent="Visits on this device: "+count;
+}catch(e){}
+</script>
 
 </body>
 </html>
-
